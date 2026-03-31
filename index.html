@@ -3,1076 +3,826 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research Poster – Customer Churn Risk Analysis</title>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<title>Churn Poster – CHARUSAT Research Colloquium 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --navy:#002b5c;
+  --navy2:#1a5fa8;
+  --navylight:#e8f0fb;
+  --gold:#d4870a;
+  --goldf:#ffd060;
+  --goldlight:#fff8e8;
+  --green:#1a7a4a;
+  --greenl:#e6f5ee;
+  --red:#b83030;
+  --redl:#fdf0ef;
+  --gray:#f3f5f9;
+  --border:#cfd8ea;
+  --td:#0d1b2e;
+  --tm:#2c3e60;
+  --tmut:#6b7a99;
+  --white:#ffffff;
+}
 
-  :root {
-    --navy: #003366;
-    --navy-mid: #004488;
-    --navy-light: #1a5fa8;
-    --gold: #f5a623;
-    --gold-light: #ffd580;
-    --green: #1a7a4a;
-    --green-light: #e8f5ee;
-    --red: #c0392b;
-    --red-light: #fdecea;
-    --blue-light: #e8f0fb;
-    --white: #ffffff;
-    --off-white: #f7f9fc;
-    --gray-light: #eef1f6;
-    --gray: #ccd2de;
-    --text-dark: #0d1b2e;
-    --text-mid: #2c3e60;
-    --text-muted: #6b7a99;
-    --border: #d0d8ea;
-    --section-dot: #003366;
-  }
+html, body {
+  font-family:'Source Sans 3', sans-serif;
+  background:#9faabb;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:20px;
+}
 
-  body {
-    font-family: 'Source Sans 3', sans-serif;
-    background: #e0e5ef;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    padding: 24px;
-  }
+/* ── POSTER SHELL ── */
+.poster {
+  width:1100px;
+  min-width:1100px;
+  max-width:1100px;
+  background:#fff;
+  box-shadow:0 6px 36px rgba(0,15,50,0.30);
+  overflow:hidden;
+}
 
-  .poster {
-    width: 1200px;
-    background: var(--white);
-    box-shadow: 0 8px 40px rgba(0,30,80,0.18);
-  }
+/* ══════════════════════════
+   HEADER — matches reference
+   ══════════════════════════ */
+.topbar {
+  background:var(--navy);
+  display:grid;
+  grid-template-columns:200px 1fr 160px;
+  align-items:center;
+  padding:10px 22px;
+  border-bottom:4px solid var(--gold);
+  gap:10px;
+}
+.tb-left {
+  display:flex; flex-direction:column;
+}
+.tb-left .uni-name {
+  font-family:'Playfair Display', serif;
+  font-size:14px; font-weight:900; color:#fff; line-height:1.2;
+  letter-spacing:0.3px;
+}
+.tb-left .uni-sub {
+  font-size:9.5px; color:rgba(255,255,255,0.65); font-weight:400; margin-top:1px;
+}
+.tb-center {
+  text-align:center;
+  font-size:11.5px; font-weight:700; color:var(--goldf);
+  letter-spacing:1.8px; text-transform:uppercase;
+}
+.tb-right {
+  text-align:right;
+}
+.tb-right .dept-pill {
+  display:inline-block;
+  border:1.5px solid rgba(255,255,255,0.4);
+  border-radius:4px;
+  padding:5px 14px;
+  font-size:11px; font-weight:700; color:#fff;
+  letter-spacing:1px;
+}
 
-  /* ── TOP HEADER BAR ── */
-  .top-bar {
-    background: var(--navy);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 32px;
-    border-bottom: 4px solid var(--gold);
-  }
-  .top-bar .univ-name {
-    font-family: 'Merriweather', serif;
-    font-size: 15px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 0.5px;
-  }
-  .top-bar .conf-name {
-    font-size: 13px;
-    color: var(--gold-light);
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .univ-badge {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 4px;
-    padding: 6px 16px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
+/* ══════════════════════════
+   TITLE BAND
+   ══════════════════════════ */
+.titlebox {
+  background:linear-gradient(160deg, #003a75 0%, #002050 50%, #001435 100%);
+  padding:16px 40px 14px;
+  text-align:center;
+  border-bottom:3px solid var(--gold);
+}
+.titlebox h1 {
+  font-family:'Playfair Display', serif;
+  font-size:18.5px; font-weight:900; color:#fff;
+  line-height:1.35; margin-bottom:8px;
+}
+.titlebox h1 .hi { color:var(--goldf); }
+.titlebox .auth {
+  font-size:12px; color:#c8d8f5; font-weight:600; margin-bottom:3px;
+}
+.titlebox .auth .sup { color:var(--goldf); }
+.titlebox .aff { font-size:10.5px; color:#8aaace; }
 
-  /* ── TITLE AREA ── */
-  .title-area {
-    background: linear-gradient(135deg, #003d7a 0%, #002a56 100%);
-    padding: 28px 40px 22px;
-    text-align: center;
-    border-bottom: 3px solid var(--gold);
-  }
-  .title-area h1 {
-    font-family: 'Merriweather', serif;
-    font-size: 22px;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.35;
-    margin-bottom: 12px;
-    letter-spacing: -0.3px;
-  }
-  .title-area .authors {
-    font-size: 13px;
-    color: #c8d8f5;
-    font-weight: 600;
-    margin-bottom: 5px;
-  }
-  .title-area .affil {
-    font-size: 12px;
-    color: #a0b8d8;
-    font-weight: 400;
-  }
+/* ══════════════════════════
+   CALLOUT STRIP
+   ══════════════════════════ */
+.callout {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:var(--navy2);
+  border-bottom:2px solid var(--gold);
+}
+.ci {
+  text-align:center; padding:7px 6px;
+  border-right:1px solid rgba(255,255,255,0.15);
+  font-size:10.5px; font-weight:700; color:var(--goldf);
+}
+.ci:last-child { border-right:none; }
 
-  /* ── CALLOUT STRIP ── */
-  .callout-strip {
-    display: flex;
-    background: var(--navy-mid);
-    border-bottom: 2px solid var(--gold);
-  }
-  .callout-item {
-    flex: 1;
-    text-align: center;
-    padding: 9px 12px;
-    border-right: 1px solid rgba(255,255,255,0.15);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--gold-light);
-    letter-spacing: 0.3px;
-  }
-  .callout-item:last-child { border-right: none; }
+/* ══════════════════════════
+   2-COLUMN BODY
+   ══════════════════════════ */
+.body {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:100%;
+}
 
-  /* ── MAIN GRID ── */
-  .main-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border-top: 1px solid var(--border);
-  }
+/* ── CARD ── */
+.card {
+  padding:13px 15px;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:#fff;
+  width:100%;
+  min-width:0; /* prevent grid blowout */
+}
+.card:nth-child(2n) { border-right:none; }
 
-  /* ── SECTION CARD ── */
-  .card {
-    padding: 20px 22px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--white);
-  }
-  .card:nth-child(even) { border-right: none; }
-  .card.full-width {
-    grid-column: span 2;
-    border-right: none;
-  }
+/* ── SECTION HEADER ── */
+.sh {
+  display:flex; align-items:center; gap:7px;
+  padding-bottom:7px; margin-bottom:10px;
+  border-bottom:2px solid var(--navy);
+}
+.sh-dots { display:flex; gap:3px; flex-shrink:0; }
+.sh-dots span { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.sh-dots span:nth-child(1){ background:var(--navy); }
+.sh-dots span:nth-child(2){ background:var(--gold); }
+.sh-dots span:nth-child(3){ background:var(--green); }
+.sh h2 {
+  font-family:'Playfair Display', serif;
+  font-size:12.5px; font-weight:700; color:var(--navy); flex:1;
+}
+.sh-badge {
+  background:var(--navy); color:var(--goldf);
+  font-size:8px; font-weight:700; padding:2px 7px;
+  border-radius:10px; letter-spacing:0.4px; white-space:nowrap;
+}
 
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--navy);
-  }
-  .card-header .dot {
-    width: 12px; height: 12px;
-    background: var(--navy);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .card-header .dot-row {
-    display: flex; gap: 4px;
-  }
-  .card-header .dot-row span {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-  .card-header h2 {
-    font-family: 'Merriweather', serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--navy);
-    letter-spacing: 0.2px;
-  }
+/* ── SUBHEADING ── */
+.sbh {
+  font-size:10px; font-weight:700; color:var(--navy);
+  text-transform:uppercase; letter-spacing:0.8px;
+  margin:8px 0 4px;
+  display:flex; align-items:center; gap:5px;
+}
+.sbh::after { content:''; flex:1; height:1px; background:var(--border); }
 
-  /* big stat */
-  .big-stat {
-    font-family: 'Merriweather', serif;
-    font-size: 46px;
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1;
-    margin-bottom: 2px;
-  }
-  .big-stat-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-mid);
-    margin-bottom: 10px;
-    line-height: 1.4;
-  }
+/* ── BULLET LIST ── */
+ul.b { list-style:none; display:flex; flex-direction:column; gap:3px; }
+ul.b li {
+  font-size:10.5px; color:var(--tm); line-height:1.5;
+  padding-left:13px; position:relative;
+}
+ul.b li::before {
+  content:'▸'; position:absolute; left:0;
+  color:var(--navy2); font-size:10px; top:1px;
+}
+ul.b li strong { color:var(--td); }
 
-  /* bullets */
-  ul.pb {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  ul.pb li {
-    font-size: 12px;
-    color: var(--text-mid);
-    line-height: 1.5;
-    padding-left: 14px;
-    position: relative;
-  }
-  ul.pb li::before {
-    content: '•';
-    position: absolute;
-    left: 0;
-    color: var(--navy);
-    font-size: 14px;
-    top: -1px;
-  }
-  ul.pb li strong { color: var(--text-dark); }
+/* ── BIG STAT ── */
+.bigstat {
+  font-family:'Playfair Display', serif;
+  font-size:44px; font-weight:900; color:var(--navy); line-height:1;
+}
+.bigstat-lbl { font-size:11px; font-weight:700; color:var(--tm); margin:3px 0 5px; line-height:1.3; }
+.bigstat-sub { font-size:10.5px; color:var(--tmut); line-height:1.5; }
 
-  /* sub-heading */
-  .sub-h {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--navy);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin: 10px 0 5px;
-  }
+/* ── GAP BOXES ── */
+.gb {
+  background:var(--navylight); border-left:3px solid var(--navy2);
+  border-radius:0 4px 4px 0; padding:5px 9px; margin-bottom:5px;
+  font-size:10.5px; color:var(--tm); line-height:1.4;
+}
+.gb strong { color:var(--navy); display:block; font-size:10px; font-weight:700; margin-bottom:1px; }
 
-  /* gap box */
-  .gap-box {
-    background: var(--blue-light);
-    border-left: 3px solid var(--navy);
-    border-radius: 0 4px 4px 0;
-    padding: 7px 10px;
-    margin-bottom: 7px;
-    font-size: 11.5px;
-    color: var(--text-mid);
-    line-height: 1.45;
-  }
-  .gap-box strong { color: var(--navy); display: block; font-size: 11.5px; margin-bottom: 1px; }
+/* ── INNOVATION ROWS ── */
+.ir { display:flex; gap:8px; margin-bottom:6px; align-items:flex-start; }
+.ii {
+  width:22px; height:22px; background:var(--navy); border-radius:3px;
+  color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.it { font-size:10.5px; color:var(--tm); line-height:1.4; }
+.it strong { color:var(--td); display:block; font-size:10.5px; font-weight:700; }
 
-  /* innovation items */
-  .inno-item {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
-    align-items: flex-start;
-  }
-  .inno-icon {
-    width: 26px; height: 26px;
-    background: var(--navy);
-    border-radius: 4px;
-    color: #fff;
-    font-size: 13px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .inno-text { font-size: 12px; color: var(--text-mid); line-height: 1.45; }
-  .inno-text strong { color: var(--text-dark); display: block; font-size: 12px; }
+/* ── PIPELINE ── */
+.pipe { display:flex; align-items:center; margin:7px 0 3px; }
+.pb {
+  background:var(--navy); color:#fff; font-size:9px; font-weight:700;
+  padding:5px 4px; border-radius:4px; text-align:center; flex:1; line-height:1.3;
+}
+.pa { color:var(--navy2); font-size:13px; font-weight:900; padding:0 2px; flex-shrink:0; }
 
-  /* pipeline */
-  .pipeline {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    margin: 10px 0;
-    flex-wrap: nowrap;
-    overflow: hidden;
-  }
-  .pipe-box {
-    background: var(--navy);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 7px 8px;
-    border-radius: 4px;
-    text-align: center;
-    flex: 1;
-    line-height: 1.3;
-  }
-  .pipe-arrow {
-    color: var(--navy);
-    font-size: 14px;
-    font-weight: 700;
-    padding: 0 3px;
-    flex-shrink: 0;
-  }
+/* ── 2-COL INNER ── */
+.twoc { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 
-  /* results table */
-  table.rt {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11.5px;
-    margin-top: 10px;
-  }
-  table.rt thead tr {
-    background: var(--navy);
-    color: #fff;
-  }
-  table.rt thead th {
-    padding: 7px 9px;
-    text-align: left;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-  table.rt tbody tr:nth-child(even) { background: var(--gray-light); }
-  table.rt tbody td {
-    padding: 6px 9px;
-    color: var(--text-mid);
-    font-size: 11.5px;
-    border-bottom: 1px solid var(--border);
-  }
-  table.rt tbody tr.best-row td {
-    color: var(--green);
-    font-weight: 700;
-    background: var(--green-light);
-  }
-  .best-badge {
-    display: inline-block;
-    background: var(--green);
-    color: #fff;
-    font-size: 9px;
-    padding: 1px 6px;
-    border-radius: 10px;
-    font-weight: 700;
-    margin-left: 4px;
-    vertical-align: middle;
-  }
+/* ── RESULTS TABLE ── */
+table.rt { width:100%; border-collapse:collapse; font-size:10.5px; }
+table.rt thead tr { background:var(--navy); color:#fff; }
+table.rt thead th { padding:5px 7px; font-size:9.5px; font-weight:700; text-align:left; }
+table.rt tbody tr:nth-child(even) { background:var(--gray); }
+table.rt tbody td { padding:5px 7px; color:var(--tm); border-bottom:1px solid var(--border); }
+table.rt tbody tr.best td { color:var(--green); font-weight:700; background:var(--greenl); }
+.badge { display:inline-block; background:var(--green); color:#fff; font-size:7.5px; padding:1px 5px; border-radius:8px; font-weight:700; margin-left:2px; vertical-align:middle; }
 
-  /* metric row */
-  .metric-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 10px 0;
-  }
-  .metric-box {
-    background: var(--blue-light);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 10px 8px;
-    text-align: center;
-    border-top: 3px solid var(--navy);
-  }
-  .metric-box .mv {
-    font-family: 'Merriweather', serif;
-    font-size: 22px;
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1;
-    margin-bottom: 3px;
-  }
-  .metric-box .ml {
-    font-size: 10px;
-    color: var(--text-muted);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
+/* ── METRIC CARDS ── */
+.mc { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:7px 0; }
+.mb {
+  background:var(--navylight); border:1px solid var(--border);
+  border-top:3px solid var(--navy); border-radius:4px; padding:7px 5px; text-align:center;
+}
+.mb.gold-t { border-top-color:var(--gold); background:var(--goldlight); }
+.mb.green-t { border-top-color:var(--green); background:var(--greenl); }
+.mb .mv {
+  font-family:'Playfair Display', serif; font-size:18px; font-weight:900;
+  color:var(--navy); line-height:1; margin-bottom:2px;
+}
+.mb.gold-t .mv { color:var(--gold); }
+.mb.green-t .mv { color:var(--green); }
+.mb .ml { font-size:8.5px; color:var(--tmut); font-weight:700; text-transform:uppercase; letter-spacing:0.4px; }
 
-  /* roi boxes */
-  .roi-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: 10px 0;
-  }
-  .roi-box {
-    background: var(--navy);
-    border-radius: 6px;
-    padding: 14px 12px;
-    text-align: center;
-  }
-  .roi-box .rv {
-    font-family: 'Merriweather', serif;
-    font-size: 30px;
-    font-weight: 900;
-    color: var(--gold-light);
-    line-height: 1;
-    margin-bottom: 3px;
-  }
-  .roi-box .rl {
-    font-size: 10.5px;
-    color: rgba(255,255,255,0.75);
-    font-weight: 600;
-  }
+/* ── ROI HERO BOXES ── */
+.rr { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:7px 0; }
+.rb { background:var(--navy); border-radius:5px; padding:10px 8px; text-align:center; }
+.rb .rv {
+  font-family:'Playfair Display', serif; font-size:26px; font-weight:900;
+  color:var(--goldf); line-height:1; margin-bottom:2px;
+}
+.rb .rl { font-size:10px; color:rgba(255,255,255,0.72); font-weight:600; }
 
-  /* formula box */
-  .formula-box {
-    background: var(--gray-light);
-    border-left: 3px solid var(--gold);
-    padding: 9px 12px;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 11px;
-    color: var(--text-dark);
-    line-height: 1.7;
-    margin: 8px 0;
-    border-radius: 0 4px 4px 0;
-  }
+/* ── FORMULA ── */
+.fml {
+  background:var(--gray); border-left:3px solid var(--gold);
+  padding:7px 10px; font-family:'Source Code Pro', monospace;
+  font-size:9px; color:var(--td); line-height:1.7; margin:6px 0;
+  border-radius:0 4px 4px 0;
+}
 
-  /* dashboard kpi strip */
-  .kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 10px 0;
-  }
-  .kpi-box {
-    background: var(--gray-light);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 10px 8px;
-    text-align: center;
-  }
-  .kpi-box .kv {
-    font-family: 'Merriweather', serif;
-    font-size: 18px;
-    font-weight: 900;
-    color: var(--navy);
-  }
-  .kpi-box .kl {
-    font-size: 10px;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
+/* ── KPI STRIP ── */
+.ks { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:7px 0; }
+.kb {
+  background:var(--gray); border:1px solid var(--border);
+  border-radius:4px; padding:6px 5px; text-align:center;
+}
+.kb .kv {
+  font-family:'Playfair Display', serif; font-size:15px; font-weight:900; color:var(--navy);
+}
+.kb .kl { font-size:8.5px; color:var(--tmut); font-weight:600; }
 
-  /* future pills */
-  .future-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .fpill {
-    background: var(--blue-light);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 7px 10px;
-    font-size: 11.5px;
-    color: var(--text-mid);
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .fpill .fd {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--navy);
-    flex-shrink: 0;
-  }
+/* ── RISK BARS ── */
+.riskrow { display:flex; align-items:center; gap:6px; margin-bottom:5px; }
+.risklbl { font-size:10px; font-weight:700; width:48px; text-align:right; flex-shrink:0; }
+.risktr { flex:1; height:10px; background:var(--gray); border-radius:5px; overflow:hidden; }
+.riskfl { height:100%; border-radius:5px; }
+.riskpct { font-size:10px; font-weight:700; width:34px; font-family:'Source Code Pro',monospace; }
+.risknote { font-size:9px; color:var(--tmut); }
 
-  /* risk segment */
-  .risk-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .risk-label {
-    font-size: 11px;
-    font-weight: 700;
-    width: 55px;
-    text-align: right;
-  }
-  .risk-track {
-    flex: 1;
-    height: 12px;
-    background: var(--gray-light);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .risk-fill {
-    height: 100%;
-    border-radius: 6px;
-  }
-  .risk-pct {
-    font-size: 11px;
-    font-weight: 700;
-    width: 36px;
-    font-family: 'Source Code Pro', monospace;
-  }
+/* ── FUTURE PILLS ── */
+.fg { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
+.fp {
+  background:var(--navylight); border:1px solid var(--border); border-radius:3px;
+  padding:5px 8px; font-size:10.5px; color:var(--tm);
+  display:flex; align-items:center; gap:6px;
+}
+.fd { width:7px; height:7px; border-radius:50%; background:var(--navy); flex-shrink:0; }
 
-  /* conclusion quote */
-  .conclusion-box {
-    background: var(--navy);
-    border-radius: 6px;
-    padding: 14px 16px;
-    margin: 8px 0;
-  }
-  .conclusion-box p {
-    font-family: 'Merriweather', serif;
-    font-size: 12.5px;
-    font-style: italic;
-    color: var(--gold-light);
-    line-height: 1.55;
-    text-align: center;
-  }
+/* ── QUOTE BOX ── */
+.qbox {
+  background:var(--navy); border-radius:4px;
+  padding:10px 13px; margin:7px 0;
+  border-left:4px solid var(--gold);
+}
+.qbox p {
+  font-family:'Playfair Display', serif; font-size:10.5px;
+  font-style:italic; color:var(--goldf); line-height:1.55; text-align:center;
+}
 
-  /* chart containers */
-  .chart-wrap {
-    position: relative;
-    width: 100%;
-    margin-top: 8px;
-  }
+/* ── FINDING BOX ── */
+.finding {
+  background:var(--goldlight); border:1px solid #e0c070;
+  border-radius:4px; padding:6px 9px; font-size:10.5px; color:var(--tm); line-height:1.4;
+}
+.finding strong { color:var(--navy); }
 
-  /* references */
-  .references {
-    background: var(--navy);
-    padding: 14px 32px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 6px 24px;
-  }
-  .ref-item {
-    font-size: 10.5px;
-    color: #a8bcd8;
-    line-height: 1.45;
-  }
-  .ref-item strong { color: #fff; }
+/* ── INFO BOX ── */
+.infobox {
+  border-radius:4px; padding:6px 9px; font-size:10px; color:var(--tm); line-height:1.45;
+}
+.infobox.green { background:var(--greenl); border:1px solid #90cca8; }
+.infobox.red   { background:var(--redl);   border:1px solid #d8a0a0; }
+.infobox .ib-title { font-size:9.5px; font-weight:700; margin-bottom:2px; }
+.infobox.green .ib-title { color:var(--green); }
+.infobox.red   .ib-title { color:var(--red); }
 
-  /* footer */
-  .footer {
-    background: var(--gold);
-    padding: 8px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--navy);
-  }
+/* ── TAGS ── */
+.tag {
+  display:inline-block; background:var(--navylight); border:1px solid var(--border);
+  border-radius:3px; padding:2px 6px; font-size:9px; color:var(--navy2); font-weight:700;
+}
+.tag.green { background:var(--greenl); border-color:var(--green); color:var(--green); }
+.tag.gold  { background:var(--goldlight); border-color:var(--gold); color:#8a5800; }
 
-  /* divider line in cards */
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 10px 0;
-  }
+/* ── DIVIDER ── */
+.div { height:1px; background:var(--border); margin:8px 0; }
 
-  /* two-col inside card */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+/* ── CHART WRAPPER ── */
+.cw { position:relative; width:100%; }
+
+/* ══════════════════════════
+   REFERENCES
+   ══════════════════════════ */
+.refs {
+  background:var(--navy); padding:9px 24px;
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px 22px;
+  width:100%;
+}
+.refs .rh {
+  grid-column:span 3;
+  font-family:'Playfair Display', serif; font-size:11px; font-weight:700;
+  color:var(--goldf); margin-bottom:5px;
+  border-bottom:1px solid rgba(255,255,255,0.15); padding-bottom:5px;
+  display:flex; align-items:center; gap:6px;
+}
+.refs .rh::before { content:'●'; color:var(--gold); font-size:10px; }
+.ri { font-size:9.5px; color:#a0b8d8; line-height:1.45; }
+.ri strong { color:#fff; }
+.ri em { color:#c0d4ee; font-style:italic; }
+
+/* ══════════════════════════
+   FOOTER
+   ══════════════════════════ */
+.footer {
+  background:var(--gold); padding:5px 24px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:9.5px; font-weight:700; color:var(--navy);
+  width:100%;
+}
 </style>
 </head>
 <body>
 <div class="poster">
 
-  <!-- TOP BAR -->
-  <div class="top-bar">
-    <div>
-      <div class="univ-name">CHARUSAT University</div>
-      <div style="font-size:10.5px;color:#a0b8d8;margin-top:2px;">Charotar University of Science and Technology</div>
+  <!-- ══ TOP BAR ══ -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="uni-name">CHARUSAT University</div>
+      <div class="uni-sub">Charotar University of Science and Technology</div>
     </div>
-    <div class="conf-name">CHARUSAT Research Colloquium 2026</div>
-    <div class="univ-badge">CSPIT · IT Dept.</div>
+    <div class="tb-center">CHARUSAT Research Colloquium 2026</div>
+    <div class="tb-right">
+      <div class="dept-pill">CSPIT &nbsp;·&nbsp; IT DEPT.</div>
+    </div>
   </div>
 
-  <!-- TITLE -->
-  <div class="title-area">
-    <h1>An Interpretable Framework for Customer Churn Risk Analysis:<br>Integrating Machine Learning with Interactive Dashboards</h1>
-    <div class="authors">Dr. Priyanka Patel &nbsp;·&nbsp; Prof. Nishat Shaikh &nbsp;·&nbsp; Shyam Ramoliya &nbsp;·&nbsp; Jainam Patel</div>
-    <div class="affil">Dept. of Information Technology, Chandubhai S. Patel Institute of Technology (CSPIT), CHARUSAT, Changa, Gujarat, India</div>
+  <!-- ══ TITLE ══ -->
+  <div class="titlebox">
+    <h1>An Interpretable Framework for Customer Churn Risk Analysis:<br>
+      <span class="hi">Integrating Machine Learning with Interactive Dashboards</span></h1>
+    <div class="auth">
+      <span class="sup">Dr. Priyanka Patel</span> &nbsp;·&nbsp;
+      <span class="sup">Prof. Nishat Shaikh</span> &nbsp;·&nbsp;
+      Shyam Ramoliya &nbsp;·&nbsp; Jainam Patel
+    </div>
+    <div class="aff">Smt. K. D. Patel Dept. of Information Technology (KDPIT), CSPIT, CHARUSAT University, Changa, Gujarat, India</div>
   </div>
 
-  <!-- CALLOUT STRIP -->
-  <div class="callout-strip">
-    <div class="callout-item">⚡ Bridging AI &amp; Business</div>
-    <div class="callout-item">📊 From Prediction to Profit</div>
-    <div class="callout-item">🧠 Interpretable AI for Decision Makers</div>
-    <div class="callout-item">💰 Net Benefit ≈ $187,000 · ROI 38.6%</div>
+  <!-- ══ CALLOUT STRIP ══ -->
+  <div class="callout">
+    <div class="ci">Bridging AI &amp; Business</div>
+    <div class="ci">From Prediction to Profit</div>
+    <div class="ci">Interpretable AI for Decision Makers</div>
+    <div class="ci">Net Benefit &approx; $187,000 &nbsp;&middot;&nbsp; ROI 38.6%</div>
   </div>
 
-  <!-- MAIN GRID -->
-  <div class="main-grid">
+  <!-- ══ BODY 2-COLUMN ══ -->
+  <div class="body">
 
-    <!-- ═══ CARD 1: Problem & Research Gap ═══ -->
+    <!-- ── CARD 1: Problem & Research Gap ── -->
     <div class="card">
-      <div class="card-header">
-        <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
+      <div class="sh">
+        <div class="sh-dots"><span></span><span></span><span></span></div>
         <h2>Problem &amp; Research Gap</h2>
       </div>
 
-      <div class="two-col" style="align-items:flex-start;">
+      <div class="twoc" style="align-items:flex-start;">
         <div>
-          <div class="big-stat">26.5%</div>
-          <div class="big-stat-label">Annual Churn Rate<br>Telecom Sector</div>
-          <div style="font-size:11.5px;color:var(--text-mid);line-height:1.5;">Retaining a customer costs <strong>5–7× less</strong> than acquiring a new one. A <strong>5% retention improvement</strong> boosts revenue by <strong>25–95%</strong>.</div>
-        </div>
-        <div>
-          <div class="gap-box"><strong>Accuracy-Only Models</strong>Existing ML studies optimize F1/AUC while ignoring financial cost of missed churners.</div>
-          <div class="gap-box"><strong>Black-Box Predictions</strong>High-accuracy models are opaque — managers cannot act on unexplained outputs.</div>
-          <div class="gap-box"><strong>No BI Integration</strong>Predictions never reach business managers in a usable, actionable form.</div>
-          <div class="gap-box"><strong>ROI Ignored</strong>No framework connects prediction errors to actual business financial loss.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ═══ CARD 2: Proposed Innovation ═══ -->
-    <div class="card">
-      <div class="card-header">
-        <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-        <h2>🚀 Proposed Innovation</h2>
-      </div>
-
-      <div class="conclusion-box" style="padding:10px 14px;margin-bottom:10px;">
-        <p style="font-size:11.5px;">"This work transforms churn prediction from a technical task into a decision-support system."</p>
-      </div>
-
-      <div class="inno-item">
-        <div class="inno-icon">🔗</div>
-        <div class="inno-text"><strong>Unified ML + Dashboard Pipeline</strong>Prediction → Visualization → Action in one integrated framework</div>
-      </div>
-      <div class="inno-item">
-        <div class="inno-icon">💸</div>
-        <div class="inno-text"><strong>ROI-Based Model Evaluation</strong>Net Benefit model quantifies real financial value of each prediction</div>
-      </div>
-      <div class="inno-item">
-        <div class="inno-icon">📊</div>
-        <div class="inno-text"><strong>Power BI Integration</strong>ML outputs as interactive visuals — no black-box opacity for managers</div>
-      </div>
-      <div class="inno-item">
-        <div class="inno-icon">🎯</div>
-        <div class="inno-text"><strong>3-Tier Risk Segmentation</strong>Low / Medium / High churn risk classification for targeted retention</div>
-      </div>
-
-      <div class="divider"></div>
-      <div class="sub-h">Pipeline</div>
-      <div class="pipeline">
-        <div class="pipe-box">① Data<br>Collection</div>
-        <div class="pipe-arrow">›</div>
-        <div class="pipe-box">② Pre-<br>processing</div>
-        <div class="pipe-arrow">›</div>
-        <div class="pipe-box">③ Feature<br>Engineering</div>
-        <div class="pipe-arrow">›</div>
-        <div class="pipe-box">④ ML<br>Training</div>
-        <div class="pipe-arrow">›</div>
-        <div class="pipe-box">⑤ Power BI<br>Dashboard</div>
-      </div>
-    </div>
-
-    <!-- ═══ CARD 3: Dataset & Methodology ═══ -->
-    <div class="card">
-      <div class="card-header">
-        <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-        <h2>Dataset &amp; Methodology</h2>
-      </div>
-
-      <div class="sub-h">Dataset</div>
-      <ul class="pb">
-        <li><strong>7,043 customer records</strong> — 21 features (demographic, account, service)</li>
-        <li>Target: Binary churn — <strong>1,869 churned (26.5%)</strong></li>
-        <li>Source: Publicly available IBM Telco dataset</li>
-      </ul>
-
-      <div class="sub-h" style="margin-top:10px;">Preprocessing</div>
-      <ul class="pb">
-        <li>Missing values (~8%) → <strong>Median imputation</strong></li>
-        <li>Categorical features → <strong>Label encoding</strong></li>
-        <li>Outlier capping via <strong>IQR method</strong></li>
-        <li>Normalization on tenure &amp; monthly charges</li>
-      </ul>
-
-      <div class="sub-h" style="margin-top:10px;">Feature Engineering</div>
-      <ul class="pb">
-        <li>Avg Spend per Tenure = MonthlyCharges ÷ Tenure</li>
-        <li>Interaction: InternetService × Contract Type</li>
-      </ul>
-
-      <div class="sub-h" style="margin-top:10px;">Models Evaluated</div>
-      <ul class="pb">
-        <li>Logistic Regression &nbsp;·&nbsp; Decision Tree</li>
-        <li>Random Forest &nbsp;·&nbsp; <strong>Gradient Boosting (XGBoost) ✅ Best</strong></li>
-      </ul>
-    </div>
-
-    <!-- ═══ CARD 4: Results ═══ -->
-    <div class="card">
-      <div class="card-header">
-        <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-        <h2>Results</h2>
-      </div>
-
-      <table class="rt">
-        <thead>
-          <tr>
-            <th>Metric</th>
-            <th>Baseline (LR)</th>
-            <th>Proposed (GB)</th>
-            <th>Improvement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Accuracy</td>
-            <td>75.4%</td>
-            <td class="best-row" style="color:var(--green);font-weight:700;">78.5%</td>
-            <td style="color:var(--green);font-weight:700;">+3.1%</td>
-          </tr>
-          <tr>
-            <td>ROC-AUC</td>
-            <td>0.84</td>
-            <td style="color:var(--green);font-weight:700;">0.825</td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Precision</td>
-            <td>50.4%</td>
-            <td style="color:var(--green);font-weight:700;">60.6%</td>
-            <td style="color:var(--green);font-weight:700;">+10.2%</td>
-          </tr>
-          <tr>
-            <td>Net Benefit</td>
-            <td>$165,500</td>
-            <td style="color:var(--green);font-weight:700;">$187,000</td>
-            <td style="color:var(--green);font-weight:700;">+$21,500</td>
-          </tr>
-          <tr>
-            <td>ROI</td>
-            <td>34.1%</td>
-            <td style="color:var(--green);font-weight:700;">38.6%<span class="best-badge">BEST</span></td>
-            <td style="color:var(--green);font-weight:700;">+4.5%</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="sub-h" style="margin-top:12px;">Model Performance Comparison</div>
-      <div class="chart-wrap" style="height:170px;">
-        <canvas id="modelChart"></canvas>
-      </div>
-    </div>
-
-    <!-- ═══ CARD 5: ROC + Feature Importance (full width split) ═══ -->
-    <div class="card full-width">
-      <div class="card-header">
-        <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-        <h2>ROC Curves &amp; Feature Importance</h2>
-      </div>
-      <div class="two-col">
-        <div>
-          <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;font-weight:600;">ROC Curve — All Models · Gradient Boosting AUC = 0.825</div>
-          <div class="chart-wrap" style="height:190px;">
-            <canvas id="rocChart"></canvas>
+          <div class="bigstat">26.5%</div>
+          <div class="bigstat-lbl">Annual Churn Rate<br>Telecom Sector</div>
+          <div class="bigstat-sub">Retaining a customer costs <strong>5–7× less</strong> than acquiring one. A <strong>5% retention boost</strong> increases revenue by <strong>25–95%</strong>.</div>
+          <div style="margin-top:8px;">
+            <span class="tag">Subscription-Based Industry</span>
+            <span class="tag" style="margin-top:4px;display:inline-block;">7,043 Customers Studied</span>
           </div>
         </div>
         <div>
-          <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;font-weight:600;">Top Feature Importances (XGBoost) — Fiber Optic &amp; Contract Type dominate</div>
-          <div class="chart-wrap" style="height:190px;">
-            <canvas id="featureChart"></canvas>
-          </div>
+          <div class="sbh">Research Gaps Identified</div>
+          <div class="gb"><strong>Accuracy-Only Models</strong>Existing studies optimize F1/AUC while ignoring financial cost of missed churners.</div>
+          <div class="gb"><strong>Black-Box Predictions</strong>High-accuracy models are opaque — managers cannot act on unexplained outputs.</div>
+          <div class="gb"><strong>No BI Integration</strong>ML predictions never reach business managers in a usable, actionable form.</div>
+          <div class="gb"><strong>ROI Ignored</strong>No framework connects prediction errors to actual business financial loss.</div>
         </div>
-      </div>
-      <div class="divider"></div>
-      <div style="display:flex;gap:20px;flex-wrap:wrap;">
-        <div style="font-size:11.5px;color:var(--text-mid);flex:1;"><strong style="color:var(--navy);">Key Finding 1:</strong> Fiber Optic users + Month-to-Month contracts = highest churn risk combination</div>
-        <div style="font-size:11.5px;color:var(--text-mid);flex:1;"><strong style="color:var(--navy);">Key Finding 2:</strong> Targeting top 20% high-risk customers with a 10% discount reduces churn by ~7%</div>
-        <div style="font-size:11.5px;color:var(--text-mid);flex:1;"><strong style="color:var(--navy);">Key Finding 3:</strong> Electronic check payment method is strongly associated with elevated churn probability</div>
       </div>
     </div>
 
-    <!-- ═══ CARD 6: Business Impact ═══ -->
+    <!-- ── CARD 2: Proposed Innovation ── -->
     <div class="card">
-      <div class="card-header">
-        <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-        <h2>💰 Business Impact &amp; ROI</h2>
+      <div class="sh">
+        <div class="sh-dots"><span></span><span></span><span></span></div>
+        <h2>Proposed Innovation</h2>
+        <span class="sh-badge">NOVEL FRAMEWORK</span>
       </div>
 
-      <div class="roi-row">
-        <div class="roi-box">
-          <div class="rv">$187K</div>
-          <div class="rl">Net Benefit (GB Model)</div>
-        </div>
-        <div class="roi-box">
-          <div class="rv">38.6%</div>
-          <div class="rl">Return on Investment</div>
-        </div>
+      <div class="qbox">
+        <p>"This work transforms churn prediction from a technical task into a Decision-Support System — bridging ML analytics with managerial actionability."</p>
       </div>
 
-      <div class="formula-box">
-        NB = (TP×C_TP) − (FP×C_FP) − (FN×C_FN)<br>
-        = (1120×$300)−(280×$50)−(270×$500)<br>
-        = $336,000 − $14,000 − $135,000 = <strong>$187,000</strong>
-      </div>
-
-      <div class="sub-h">Net Benefit Comparison</div>
-      <div class="chart-wrap" style="height:140px;">
-        <canvas id="roiChart"></canvas>
-      </div>
-
-      <ul class="pb" style="margin-top:8px;">
-        <li>Top <strong>20% high-risk customers</strong> targeted → churn reduced by <strong>~7%</strong></li>
-        <li>False negative cost ($500) is <strong>10× higher</strong> than false positive cost ($50)</li>
-      </ul>
-    </div>
-
-    <!-- ═══ CARD 7: Dashboard + Risk ═══ -->
-    <div class="card">
-      <div class="card-header">
-        <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-        <h2>Power BI Dashboard</h2>
-      </div>
-
-      <div class="kpi-strip">
-        <div class="kpi-box"><div class="kv">7,043</div><div class="kl">Total Customers</div></div>
-        <div class="kpi-box"><div class="kv" style="color:var(--red);">1,869</div><div class="kl">Churned</div></div>
-        <div class="kpi-box"><div class="kv">27%</div><div class="kl">Churn Rate</div></div>
-        <div class="kpi-box"><div class="kv">$64.76</div><div class="kl">Avg Monthly</div></div>
-      </div>
-
-      <div class="sub-h">Risk Segmentation</div>
-      <div style="margin-top:6px;">
-        <div class="risk-row">
-          <div class="risk-label" style="color:var(--red);">High</div>
-          <div class="risk-track"><div class="risk-fill" style="width:7.57%;background:#c0392b;"></div></div>
-          <div class="risk-pct" style="color:var(--red);">7.57%</div>
-        </div>
-        <div class="risk-row">
-          <div class="risk-label" style="color:#d4850a;">Medium</div>
-          <div class="risk-track"><div class="risk-fill" style="width:6%;background:#e67e22;"></div></div>
-          <div class="risk-pct" style="color:#d4850a;">~6%</div>
-        </div>
-        <div class="risk-row">
-          <div class="risk-label" style="color:var(--green);">Low</div>
-          <div class="risk-track"><div class="risk-fill" style="width:86%;background:#1a7a4a;"></div></div>
-          <div class="risk-pct" style="color:var(--green);">~86%</div>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-      <ul class="pb">
-        <li>Actual vs Predicted churn rate — real-time comparison</li>
-        <li>Churn breakdown by <strong>contract type, internet service, tenure</strong></li>
-        <li>Filter by payment method, gender, partner status</li>
-        <li><strong>Zero technical knowledge</strong> required for managers</li>
-      </ul>
-    </div>
-
-    <!-- ═══ CARD 8: Conclusion + Future ═══ -->
-    <div class="card full-width">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-
+      <div class="twoc" style="margin-top:9px; align-items:flex-start;">
         <div>
-          <div class="card-header">
-            <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-            <h2>Conclusion</h2>
+          <div class="sbh">Innovation Pillars</div>
+          <div class="ir">
+            <div class="ii" style="font-size:10px;font-family:'Source Code Pro',monospace;font-weight:700;">ML</div>
+            <div class="it"><strong>Unified ML + Dashboard Pipeline</strong>Prediction → Visualization → Action in one framework</div>
           </div>
-          <div class="conclusion-box">
-            <p>"Not just a prediction model — a Decision Intelligence System for proactive customer retention."</p>
+          <div class="ir">
+            <div class="ii" style="font-size:10px;font-family:'Source Code Pro',monospace;font-weight:700;">$</div>
+            <div class="it"><strong>ROI-Based Model Evaluation</strong>Net Benefit quantifies real financial value per prediction</div>
           </div>
-          <ul class="pb" style="margin-top:8px;">
-            <li>Bridges the gap between <strong>data science and business decision-making</strong></li>
-            <li>ROI-based evaluation provides a <strong>financial-language metric</strong> for stakeholders</li>
-            <li>Gradient Boosting is the best model by <strong>business value</strong>, not just accuracy</li>
-            <li>Framework is industry-agnostic: <strong>banking, OTT, insurance, SaaS</strong></li>
+          <div class="ir">
+            <div class="ii" style="font-size:10px;font-family:'Source Code Pro',monospace;font-weight:700;">BI</div>
+            <div class="it"><strong>Power BI Integration</strong>ML outputs as interactive visuals — no black-box opacity for managers</div>
+          </div>
+          <div class="ir">
+            <div class="ii" style="font-size:10px;font-family:'Source Code Pro',monospace;font-weight:700;">3T</div>
+            <div class="it"><strong>3-Tier Risk Segmentation</strong>Low / Medium / High churn risk classification for targeted retention</div>
+          </div>
+        </div>
+        <div>
+          <div class="sbh">Dataset &amp; Setup</div>
+          <ul class="b">
+            <li><strong>7,043 customer records</strong> — 21 features (demographic, account, service)</li>
+            <li>Target: Binary churn — <strong>1,869 churned (26.5%)</strong></li>
+            <li>Source: Publicly available IBM Telco dataset</li>
           </ul>
-          <div class="metric-row" style="margin-top:12px;">
-            <div class="metric-box"><div class="mv">78.5%</div><div class="ml">Accuracy</div></div>
-            <div class="metric-box"><div class="mv">0.825</div><div class="ml">ROC-AUC</div></div>
-            <div class="metric-box"><div class="mv" style="color:var(--green);">38.6%</div><div class="ml">ROI</div></div>
+          <div class="sbh">Preprocessing</div>
+          <ul class="b">
+            <li>Missing values (~8%) → <strong>Median imputation</strong></li>
+            <li>Categorical features → <strong>Label encoding</strong></li>
+            <li>Outlier capping via <strong>IQR method</strong></li>
+            <li>Normalization on tenure &amp; monthly charges</li>
+          </ul>
+          <div class="sbh">Feature Engineering</div>
+          <ul class="b">
+            <li>Avg Spend per Tenure = MonthlyCharges ÷ Tenure</li>
+            <li>Interaction: InternetService × Contract Type</li>
+          </ul>
+          <div class="sbh">Models Evaluated</div>
+          <ul class="b">
+            <li>Logistic Regression · Decision Tree</li>
+            <li>Random Forest · <strong>Gradient Boosting (XGBoost)</strong> ✓ Best</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sbh">5-Stage Pipeline</div>
+      <div class="pipe">
+        <div class="pb">&#9312; Data<br>Collection</div><div class="pa">›</div>
+        <div class="pb">&#9313; Pre-<br>processing</div><div class="pa">›</div>
+        <div class="pb">&#9314; Feature<br>Engineering</div><div class="pa">›</div>
+        <div class="pb">&#9315; ML<br>Training</div><div class="pa">›</div>
+        <div class="pb">&#9316; Power BI<br>Dashboard</div>
+      </div>
+    </div>
+
+    <!-- ── CARD 3: Results ── -->
+    <div class="card">
+      <div class="sh">
+        <div class="sh-dots"><span></span><span></span><span></span></div>
+        <h2>Results &amp; Model Performance</h2>
+      </div>
+
+      <div class="twoc" style="align-items:flex-start;">
+        <div>
+          <div class="sbh">Performance Comparison</div>
+          <table class="rt">
+            <thead>
+              <tr><th>Metric</th><th>Baseline (LR)</th><th>Proposed (GB)</th><th>Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Accuracy</td><td>75.4%</td><td style="color:var(--green);font-weight:700;">78.5%</td><td style="color:var(--green);font-weight:700;">+3.1%</td></tr>
+              <tr><td>ROC-AUC</td><td>0.84</td><td style="color:var(--green);font-weight:700;">0.825</td><td>—</td></tr>
+              <tr><td>Precision</td><td>50.4%</td><td style="color:var(--green);font-weight:700;">60.6%</td><td style="color:var(--green);font-weight:700;">+10.2%</td></tr>
+              <tr><td>Recall</td><td>78.3%</td><td>54.3%</td><td style="color:var(--red);">Trade-off</td></tr>
+              <tr><td>F1-Score</td><td>61.3%</td><td>57.3%</td><td>—</td></tr>
+              <tr><td>Net Benefit</td><td>$165,500</td><td style="color:var(--green);font-weight:700;">$187,000</td><td style="color:var(--green);font-weight:700;">+$21,500</td></tr>
+              <tr class="best"><td>ROI</td><td>34.1%</td><td>38.6% <span class="badge">BEST</span></td><td>+4.5%</td></tr>
+            </tbody>
+          </table>
+
+          <div class="sbh" style="margin-top:9px;">Confusion Matrix (XGBoost)</div>
+          <table class="rt" style="font-size:9.5px;">
+            <thead><tr><th></th><th>Pred: Non-Churn</th><th>Pred: Churn</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Actual: Non-Churn</strong></td><td>4,230 (TN)</td><td>280 (FP)</td></tr>
+              <tr><td><strong>Actual: Churn</strong></td><td>270 (FN)</td><td>1,120 (TP)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="sbh" style="margin-top:9px;">Model TP / FP / FN Summary</div>
+          <table class="rt" style="font-size:9.5px;">
+            <thead><tr><th>Model</th><th>TP</th><th>FP</th><th>FN</th></tr></thead>
+            <tbody>
+              <tr><td>Log. Regression</td><td>1090</td><td>310</td><td>300</td></tr>
+              <tr><td>Decision Tree</td><td>880</td><td>410</td><td>410</td></tr>
+              <tr><td>Random Forest</td><td>960</td><td>360</td><td>310</td></tr>
+              <tr class="best"><td>Grad. Boosting</td><td>1120</td><td>280</td><td>270</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="sbh">Model Performance Comparison</div>
+          <div class="cw" style="height:145px;"><canvas id="modelChart"></canvas></div>
+
+          <div class="sbh">ROC Curves — All Models</div>
+          <div class="cw" style="height:130px;"><canvas id="rocChart"></canvas></div>
+
+          <div class="div"></div>
+          <div class="finding" style="margin-bottom:5px;"><strong>Finding 1:</strong> Fiber Optic + Month-to-Month contract = highest churn signal. Early intervention on these segments is most impactful.</div>
+          <div class="finding"><strong>Finding 2:</strong> Top 20% high-risk targeting with 10% discount offers reduces churn by ~7% with positive ROI.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 4: Business Impact + Dashboard ── -->
+    <div class="card">
+      <div class="sh">
+        <div class="sh-dots"><span></span><span></span><span></span></div>
+        <h2>Business Impact &amp; Power BI Dashboard</h2>
+      </div>
+
+      <div class="rr">
+        <div class="rb"><div class="rv">$187K</div><div class="rl">Net Benefit — Gradient Boosting</div></div>
+        <div class="rb"><div class="rv">38.6%</div><div class="rl">Return on Investment (ROI)</div></div>
+      </div>
+
+      <div class="fml">NB = (TP × C_TP) − (FP × C_FP) − (FN × C_FN)
+   = (1120 × $300) − (280 × $50) − (270 × $500)
+   = $336,000 − $14,000 − $135,000 = <strong>$187,000</strong>
+Assumptions: C_TP=$300 (retention benefit) · C_FP=$50 (false offer cost) · C_FN=$500 (missed churner loss)</div>
+
+      <div class="twoc" style="align-items:flex-start; gap:12px;">
+        <div>
+          <div class="sbh">Net Benefit vs ROI by Model</div>
+          <div class="cw" style="height:105px;"><canvas id="roiChart"></canvas></div>
+          <ul class="b" style="margin-top:6px;">
+            <li>False negative cost ($500) is <strong>10× higher</strong> than false positive ($50) — missed churners are far costlier</li>
+            <li>Top 20% targeting reduces churn by <strong>~7%</strong> — operationally validated</li>
+            <li>Gradient Boosting delivers best balance of prediction accuracy and business ROI</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sbh">Top Feature Importance (XGBoost)</div>
+          <div class="cw" style="height:120px;"><canvas id="featureChart"></canvas></div>
+          <div style="margin-top:5px; display:flex; gap:4px; flex-wrap:wrap;">
+            <span class="tag gold">Fiber Optic</span>
+            <span class="tag gold">M-t-M Contract</span>
+            <span class="tag">Tenure</span>
+            <span class="tag">Online Security</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="div"></div>
+      <div class="sbh">Power BI Dashboard — Key Metrics</div>
+      <div class="ks">
+        <div class="kb"><div class="kv">7,043</div><div class="kl">Total Customers</div></div>
+        <div class="kb"><div class="kv" style="color:var(--red);">1,869</div><div class="kl">Churned</div></div>
+        <div class="kb"><div class="kv">27%</div><div class="kl">Churn Rate</div></div>
+        <div class="kb"><div class="kv">$64.76</div><div class="kl">Avg Monthly Charge</div></div>
+      </div>
+
+      <div class="sbh">3-Tier Risk Segmentation</div>
+      <div class="riskrow">
+        <div class="risklbl" style="color:var(--red);">High</div>
+        <div class="risktr"><div class="riskfl" style="width:7.57%;background:#b83030;"></div></div>
+        <div class="riskpct" style="color:var(--red);">7.57%</div>
+        <span class="risknote">Immediate retention intervention required</span>
+      </div>
+      <div class="riskrow">
+        <div class="risklbl" style="color:#c47010;">Medium</div>
+        <div class="risktr"><div class="riskfl" style="width:8%;background:#d4870a;"></div></div>
+        <div class="riskpct" style="color:#c47010;">~6%</div>
+        <span class="risknote">Proactive outreach and loyalty offers</span>
+      </div>
+      <div class="riskrow">
+        <div class="risklbl" style="color:var(--green);">Low</div>
+        <div class="risktr"><div class="riskfl" style="width:86%;background:#1a7a4a;"></div></div>
+        <div class="riskpct" style="color:var(--green);">~86%</div>
+        <span class="risknote">Standard loyalty maintenance programs</span>
+      </div>
+    </div>
+
+    <!-- ── CARD 5: Conclusion ── -->
+    <div class="card">
+      <div class="sh">
+        <div class="sh-dots"><span></span><span></span><span></span></div>
+        <h2>Conclusion</h2>
+      </div>
+
+      <div class="qbox">
+        <p>"Not just a prediction model — a Decision Intelligence System for proactive customer retention, accessible to business managers without technical expertise."</p>
+      </div>
+
+      <div class="twoc" style="gap:12px; margin-top:9px; align-items:flex-start;">
+        <div>
+          <ul class="b">
+            <li>Bridges the gap between <strong>data science and business decision-making</strong> via integrated BI dashboards</li>
+            <li>ROI-based evaluation provides stakeholders a <strong>financial-language metric</strong> beyond mere accuracy figures</li>
+            <li>Gradient Boosting is best by <strong>business value and ROI</strong>, not just statistical performance alone</li>
+            <li>Framework is <strong>industry-agnostic</strong> — applicable to SaaS, banking, OTT, and insurance sectors</li>
+            <li>Dashboard designed for <strong>zero technical knowledge</strong> requirement — true managerial usability</li>
+            <li>Contribution is a practical <strong>integration framework</strong>, not a new algorithm — bridges ML and BI tools</li>
+          </ul>
+        </div>
+        <div>
+          <div class="mc" style="grid-template-columns:1fr 1fr; margin-bottom:8px;">
+            <div class="mb"><div class="mv">78.5%</div><div class="ml">Accuracy</div></div>
+            <div class="mb gold-t"><div class="mv">0.825</div><div class="ml">ROC-AUC</div></div>
+            <div class="mb green-t"><div class="mv">38.6%</div><div class="ml">ROI</div></div>
+            <div class="mb"><div class="mv">60.6%</div><div class="ml">Precision</div></div>
+          </div>
+          <div class="infobox green">
+            <div class="ib-title">Practical Contribution</div>
+            Not a new algorithm — a novel <strong>integration framework</strong> linking predictive ML models with Power BI for actionable, manager-ready churn intelligence.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 6: Limitations & Future Work ── -->
+    <div class="card">
+      <div class="sh">
+        <div class="sh-dots"><span></span><span></span><span></span></div>
+        <h2>Limitations &amp; Future Work</h2>
+      </div>
+
+      <div class="twoc" style="gap:12px; align-items:flex-start;">
+        <div>
+          <div class="sbh">Current Limitations</div>
+          <ul class="b">
+            <li>Single public dataset (Telco) — generalization to other domains not yet validated</li>
+            <li>Recall (54.3%) remains suboptimal for high-stakes clinical or financial deployment</li>
+            <li>Batch predictions only — no real-time streaming pipeline capability</li>
+            <li>Behavioural and engagement features (usage logs, complaints) absent from public data</li>
+            <li>Precision-recall trade-off inherent in churn modeling not fully resolved</li>
+          </ul>
+          <div class="infobox red" style="margin-top:8px;">
+            <div class="ib-title">Ethical Considerations</div>
+            Predictive biases (e.g., all short-tenure users flagged as high-risk) may cause unfair targeting. <strong>GDPR &amp; CCPA compliance</strong> is mandatory before production deployment.
+          </div>
+          <div class="sbh" style="margin-top:8px;">Evaluation Metrics Used</div>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <span class="tag">Accuracy</span>
+            <span class="tag">Precision</span>
+            <span class="tag">Recall</span>
+            <span class="tag">F1-Score</span>
+            <span class="tag">ROC-AUC</span>
+            <span class="tag green">Net Benefit</span>
+            <span class="tag gold">ROI</span>
           </div>
         </div>
 
         <div>
-          <div class="card-header">
-            <div class="dot-row"><span style="background:#003366"></span><span style="background:#003366"></span><span style="background:#003366"></span></div>
-            <h2>Limitations &amp; Future Work</h2>
+          <div class="sbh">Future Research Directions</div>
+          <div class="fg">
+            <div class="fp"><div class="fd" style="background:var(--navy);"></div>LSTM / Transformers</div>
+            <div class="fp"><div class="fd" style="background:var(--green);"></div>Real-Time Dashboards</div>
+            <div class="fp"><div class="fd" style="background:var(--gold);"></div>SHAP / LIME (XAI)</div>
+            <div class="fp"><div class="fd" style="background:var(--red);"></div>CRM Integration</div>
+            <div class="fp"><div class="fd" style="background:var(--navy2);"></div>Cross-Industry Validation</div>
+            <div class="fp"><div class="fd" style="background:#7b3fa0;"></div>GDPR / CCPA Layer</div>
           </div>
-          <div class="sub-h">Limitations</div>
-          <ul class="pb">
-            <li>Single public dataset — generalization not yet validated</li>
-            <li>Recall (54.3%) leaves room for improvement in detecting all churners</li>
-            <li>No real-time streaming — batch predictions only</li>
+          <div class="sbh" style="margin-top:10px;">Research Goals (Study)</div>
+          <ul class="b">
+            <li>Assess churn probability using ML on demographic, account &amp; service features</li>
+            <li>Compare models on accuracy, precision, recall, F1, ROC-AUC &amp; balanced accuracy</li>
+            <li>Integrate predictions into Power BI for managerial interpretability &amp; proactive retention</li>
           </ul>
-          <div class="sub-h" style="margin-top:10px;">Future Directions</div>
-          <div class="future-grid">
-            <div class="fpill"><div class="fd"></div>LSTM / Transformers</div>
-            <div class="fpill"><div class="fd" style="background:var(--green);"></div>Real-Time Dashboards</div>
-            <div class="fpill"><div class="fd" style="background:var(--gold);"></div>SHAP / LIME (XAI)</div>
-            <div class="fpill"><div class="fd" style="background:var(--red);"></div>CRM Integration</div>
-            <div class="fpill"><div class="fd"></div>Cross-Industry Validation</div>
-            <div class="fpill"><div class="fd" style="background:var(--green);"></div>GDPR / CCPA Compliance</div>
-          </div>
         </div>
-
       </div>
     </div>
 
-  </div><!-- end main-grid -->
+  </div><!-- end .body -->
 
-  <!-- REFERENCES -->
-  <div class="references">
-    <div style="grid-column:span 3;font-family:'Merriweather',serif;font-size:12px;font-weight:700;color:var(--gold-light);margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:6px;">● References</div>
-    <div class="ref-item"><strong>1.</strong> Agarwal et al., Customer-Churn Prediction Using ML, <em>IEEE Xplore</em>, 2022.</div>
-    <div class="ref-item"><strong>2.</strong> Khattak et al., Composite Deep Learning for Churn Prediction, <em>Scientific Reports</em>, 2023.</div>
-    <div class="ref-item"><strong>3.</strong> Liu et al., Hybrid Neural Network for Churn, <em>Scientific Reports</em>, 2024.</div>
-    <div class="ref-item"><strong>4.</strong> Reichheld &amp; Sasser, Zero Defections: Quality Comes to Services, <em>HBR</em>, 1990.</div>
-    <div class="ref-item"><strong>5.</strong> Khodabandehlou &amp; Rahman, Supervised ML for Churn Prediction, <em>JSIT</em>, 2017.</div>
-    <div class="ref-item"><strong>6.</strong> Lalwani et al., Customer Churn Prediction System, <em>Springer</em>, 2022.</div>
+  <!-- ══ REFERENCES ══ -->
+  <div class="refs">
+    <div class="rh">References</div>
+    <div class="ri"><strong>1.</strong> Agarwal, V. et al. Customer-Churn Prediction Using Machine Learning. <em>IEEE Xplore</em>, 2022.</div>
+    <div class="ri"><strong>2.</strong> Khattak, A. et al. Customer Churn Prediction Using Composite Deep Learning. <em>Scientific Reports</em>, 2023.</div>
+    <div class="ri"><strong>3.</strong> Liu, X. et al. Customer Churn Prediction Based on Hybrid Neural Networks. <em>Scientific Reports</em>, 2024.</div>
+    <div class="ri"><strong>4.</strong> Reichheld &amp; Sasser. Zero Defections: Quality Comes to Services. <em>Harvard Business Review</em>, 1990.</div>
+    <div class="ri"><strong>5.</strong> Khodabandehlou &amp; Rahman. Supervised ML Techniques for Customer Churn Prediction. <em>JSIT</em>, 2017.</div>
+    <div class="ri"><strong>6.</strong> Lalwani, P. et al. Customer Churn Prediction System: A Machine Learning Approach. <em>Springer</em>, 2022.</div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- ══ FOOTER ══ -->
   <div class="footer">
-    <span>CHARUSAT Research Colloquium 2026 · CSPIT · Dept. of Information Technology</span>
-    <span>Keywords: Customer Churn · Gradient Boosting · Power BI · ROI Evaluation · Interpretable ML</span>
+    <span>CHARUSAT Research Colloquium 2026 &nbsp;·&nbsp; CSPIT &nbsp;·&nbsp; Dept. of IT &nbsp;·&nbsp; Changa, Gujarat</span>
+    <span>Keywords: Customer Churn &nbsp;·&nbsp; Gradient Boosting &nbsp;·&nbsp; Power BI &nbsp;·&nbsp; ROI Evaluation &nbsp;·&nbsp; Interpretable ML</span>
     <span>priyankapatel.it@charusat.ac.in</span>
   </div>
 
-</div><!-- end poster -->
+</div><!-- end .poster -->
 
 <script>
-// ── CHART 1: Model Performance Grouped Bar ──
-new Chart(document.getElementById('modelChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Logistic Reg.', 'Decision Tree', 'Random Forest', 'Gradient Boost'],
-    datasets: [
-      {
-        label: 'Accuracy',
-        data: [75.4, 72.1, 76.8, 78.5],
-        backgroundColor: '#003366',
-        borderRadius: 3,
-      },
-      {
-        label: 'F1-Score',
-        data: [61.3, 56.5, 57.8, 57.3],
-        backgroundColor: '#1a5fa8',
-        borderRadius: 3,
-      },
-      {
-        label: 'ROC-AUC ×100',
-        data: [84, 66, 82, 82.5],
-        backgroundColor: '#f5a623',
-        borderRadius: 3,
-      }
+// ── Chart 1: Model Performance ──
+new Chart(document.getElementById('modelChart'),{
+  type:'bar',
+  data:{
+    labels:['Log. Reg.','Dec. Tree','Rand. Forest','Grad. Boost'],
+    datasets:[
+      {label:'Accuracy',   data:[75.4,72.1,76.8,78.5], backgroundColor:'#002b5c', borderRadius:3},
+      {label:'F1-Score',   data:[61.3,56.5,57.8,57.3], backgroundColor:'#1a5fa8', borderRadius:3},
+      {label:'AUC×100',    data:[84,  66,  82,  82.5], backgroundColor:'#d4870a', borderRadius:3}
     ]
   },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false }
-    },
-    scales: {
-      x: { ticks: { font: { size: 10 }, color: '#2c3e60' }, grid: { display: false } },
-      y: {
-        min: 50, max: 95,
-        ticks: { font: { size: 10 }, color: '#2c3e60', callback: v => v + '%' },
-        grid: { color: 'rgba(0,0,0,0.06)' }
-      }
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'top',labels:{font:{size:8.5},boxWidth:10,padding:5,color:'#2c3e60'}}},
+    scales:{
+      x:{ticks:{font:{size:8.5},color:'#2c3e60'},grid:{display:false}},
+      y:{min:50,max:95,ticks:{font:{size:8.5},color:'#2c3e60',callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.05)'}}
     }
   }
 });
 
-// ── CHART 2: ROC Curves ──
-function rocPoints(auc) {
-  const pts = [];
-  for (let i = 0; i <= 100; i++) {
-    const x = i / 100;
-    const y = Math.min(1, Math.pow(x, (1 - auc) / auc));
-    pts.push({ x: parseFloat(x.toFixed(3)), y: parseFloat(y.toFixed(3)) });
-  }
-  return pts;
+// ── Chart 2: ROC Curves ──
+function roc(auc){
+  const p=[];
+  for(let i=0;i<=100;i++){const x=i/100;p.push({x:+x.toFixed(3),y:+Math.min(1,Math.pow(x,(1-auc)/auc)).toFixed(3)});}
+  return p;
 }
-new Chart(document.getElementById('rocChart'), {
-  type: 'scatter',
-  data: {
-    datasets: [
-      { label: 'Gradient Boost (AUC=0.825)', data: rocPoints(0.825), showLine: true, borderColor: '#003366', backgroundColor: 'transparent', borderWidth: 2.5, pointRadius: 0 },
-      { label: 'Logistic Reg. (AUC=0.84)', data: rocPoints(0.84), showLine: true, borderColor: '#f5a623', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 0, borderDash: [4,3] },
-      { label: 'Random Forest (AUC=0.82)', data: rocPoints(0.82), showLine: true, borderColor: '#1a7a4a', backgroundColor: 'transparent', borderWidth: 1.5, pointRadius: 0, borderDash: [3,3] },
-      { label: 'Decision Tree (AUC=0.66)', data: rocPoints(0.66), showLine: true, borderColor: '#c0392b', backgroundColor: 'transparent', borderWidth: 1.5, pointRadius: 0, borderDash: [2,4] },
-      { label: 'Random Classifier', data: [{x:0,y:0},{x:1,y:1}], showLine: true, borderColor: '#aaa', backgroundColor: 'transparent', borderWidth: 1, pointRadius: 0, borderDash: [4,4] }
-    ]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: true,
-        position: 'bottom',
-        labels: { font: { size: 9 }, color: '#2c3e60', boxWidth: 14, padding: 6 }
-      }
-    },
-    scales: {
-      x: { min: 0, max: 1, title: { display: true, text: 'False Positive Rate', font: { size: 10 }, color: '#2c3e60' }, ticks: { font: { size: 9 }, color: '#2c3e60' }, grid: { color: 'rgba(0,0,0,0.06)' } },
-      y: { min: 0, max: 1, title: { display: true, text: 'True Positive Rate', font: { size: 10 }, color: '#2c3e60' }, ticks: { font: { size: 9 }, color: '#2c3e60' }, grid: { color: 'rgba(0,0,0,0.06)' } }
+new Chart(document.getElementById('rocChart'),{
+  type:'scatter',
+  data:{datasets:[
+    {label:'GB (0.825)',data:roc(0.825),showLine:true,borderColor:'#002b5c',backgroundColor:'transparent',borderWidth:2.5,pointRadius:0},
+    {label:'LR (0.84)', data:roc(0.84), showLine:true,borderColor:'#d4870a',backgroundColor:'transparent',borderWidth:2,  pointRadius:0,borderDash:[4,3]},
+    {label:'RF (0.82)', data:roc(0.82), showLine:true,borderColor:'#1a7a4a',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,borderDash:[3,3]},
+    {label:'DT (0.66)', data:roc(0.66), showLine:true,borderColor:'#b83030',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,borderDash:[2,4]},
+    {label:'Random',    data:[{x:0,y:0},{x:1,y:1}],showLine:true,borderColor:'#aaa',backgroundColor:'transparent',borderWidth:1,pointRadius:0,borderDash:[4,4]}
+  ]},
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'bottom',labels:{font:{size:7.5},boxWidth:8,padding:3,color:'#2c3e60'}}},
+    scales:{
+      x:{min:0,max:1,title:{display:true,text:'FP Rate',font:{size:8},color:'#2c3e60'},ticks:{font:{size:7.5},color:'#2c3e60'},grid:{color:'rgba(0,0,0,0.05)'}},
+      y:{min:0,max:1,title:{display:true,text:'TP Rate',font:{size:8},color:'#2c3e60'},ticks:{font:{size:7.5},color:'#2c3e60'},grid:{color:'rgba(0,0,0,0.05)'}}
     }
   }
 });
 
-// ── CHART 3: Feature Importance Horizontal Bar ──
-new Chart(document.getElementById('featureChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Fiber Optic', 'M-t-M Contract', 'Streaming No', 'Tech Support No', 'Online Sec. No', 'Tenure', 'Phone Svc No'],
-    datasets: [{
-      label: 'Importance',
-      data: [0.52, 0.38, 0.14, 0.12, 0.11, 0.09, 0.08],
-      backgroundColor: ['#003366','#1a5fa8','#2e74c0','#4a8ed1','#6aaae0','#91c4ef','#b8d9f7'],
-      borderRadius: 3,
+// ── Chart 3: Feature Importance ──
+new Chart(document.getElementById('featureChart'),{
+  type:'bar',
+  data:{
+    labels:['Fiber Optic','M-t-M Contract','Streaming No','Tech Support No','Online Sec. No','Tenure','Phone Svc No'],
+    datasets:[{
+      data:[0.52,0.38,0.14,0.12,0.11,0.09,0.08],
+      backgroundColor:['#002b5c','#1a5fa8','#2e74c0','#4a8ed1','#6aaae0','#91c4ef','#b8d9f7'],
+      borderRadius:3
     }]
   },
-  options: {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { font: { size: 9 }, color: '#2c3e60' }, grid: { color: 'rgba(0,0,0,0.06)' } },
-      y: { ticks: { font: { size: 10 }, color: '#2c3e60' }, grid: { display: false } }
+  options:{
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{font:{size:8},color:'#2c3e60'},grid:{color:'rgba(0,0,0,0.05)'}},
+      y:{ticks:{font:{size:8},color:'#2c3e60'},grid:{display:false}}
     }
   }
 });
 
-// ── CHART 4: ROI / Net Benefit Comparison ──
-new Chart(document.getElementById('roiChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Logistic Reg.', 'Random Forest', 'Gradient Boost'],
-    datasets: [
-      {
-        label: 'Net Benefit ($)',
-        data: [165500, 150000, 187000],
-        backgroundColor: ['#1a5fa8', '#1a5fa8', '#003366'],
-        borderRadius: 4,
-        yAxisID: 'y',
-      },
-      {
-        label: 'ROI (%)',
-        data: [34.1, 31.5, 38.6],
-        type: 'line',
-        borderColor: '#f5a623',
-        backgroundColor: 'rgba(245,166,35,0.15)',
-        borderWidth: 2.5,
-        pointBackgroundColor: '#f5a623',
-        pointRadius: 5,
-        yAxisID: 'y2',
-        fill: false,
-        tension: 0.3
-      }
+// ── Chart 4: ROI + Net Benefit ──
+new Chart(document.getElementById('roiChart'),{
+  type:'bar',
+  data:{
+    labels:['Log. Reg.','Rand. Forest','Grad. Boost'],
+    datasets:[
+      {label:'Net Benefit ($)',data:[165500,150000,187000],backgroundColor:['#4a8ed1','#4a8ed1','#002b5c'],borderRadius:4,yAxisID:'y'},
+      {label:'ROI (%)',data:[34.1,31.5,38.6],type:'line',borderColor:'#d4870a',backgroundColor:'rgba(212,135,10,0.1)',borderWidth:2.5,pointBackgroundColor:'#d4870a',pointRadius:4,yAxisID:'y2',fill:true,tension:0.3}
     ]
   },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: true,
-        position: 'top',
-        labels: { font: { size: 10 }, color: '#2c3e60', boxWidth: 14, padding: 8 }
-      }
-    },
-    scales: {
-      x: { ticks: { font: { size: 10 }, color: '#2c3e60' }, grid: { display: false } },
-      y: {
-        min: 100000, max: 220000,
-        position: 'left',
-        ticks: { font: { size: 9 }, color: '#2c3e60', callback: v => '$' + (v/1000).toFixed(0) + 'K' },
-        grid: { color: 'rgba(0,0,0,0.06)' }
-      },
-      y2: {
-        min: 25, max: 45,
-        position: 'right',
-        ticks: { font: { size: 9 }, color: '#f5a623', callback: v => v + '%' },
-        grid: { display: false }
-      }
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'top',labels:{font:{size:8},boxWidth:10,padding:4,color:'#2c3e60'}}},
+    scales:{
+      x:{ticks:{font:{size:8},color:'#2c3e60'},grid:{display:false}},
+      y:{min:100000,max:210000,position:'left',ticks:{font:{size:7.5},color:'#2c3e60',callback:v=>'$'+(v/1000).toFixed(0)+'K'},grid:{color:'rgba(0,0,0,0.05)'}},
+      y2:{min:28,max:42,position:'right',ticks:{font:{size:7.5},color:'#d4870a',callback:v=>v+'%'},grid:{display:false}}
     }
   }
 });
